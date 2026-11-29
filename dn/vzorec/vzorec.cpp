@@ -21,8 +21,11 @@ void ujemanje (vector<vector<int>>& st, const string& s, const string& t) {
     
     for (int i = (int)s.size() - 1; i >= 0; i--) {
         if (s[i] == '*') {
+            auto& curr = st[i];
+            auto& next = st[i+1];
+
             for (int j = (int)t.size() - 1; j >= 0; j--) {
-                st[i][j] = min(st[i+1][j], st[i][j+1]);
+                curr[j] = min(next[j], curr[j+1]);
             }
         }
         
