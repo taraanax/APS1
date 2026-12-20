@@ -8,8 +8,19 @@ using VVI = vector<vector<int>>;
 void najkrajsa(VVI& d, int n){
     for (int k = 0; k < n; k++) {
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                d[i][j] = min(d[i][j], d[i][k] + d[k][j]);
+            if (i == k) continue;
+
+            int dik = d[i][k];
+
+            for (int j = i + 1; j < n; j++) {
+                if (j == k) continue;
+
+                int nova = dik + d[k][j];
+
+                if (nova < d[i][j]) {
+                    d[i][j] = nova;
+                    d[j][i] = nova;
+                }
             }
         }
     }
@@ -17,14 +28,24 @@ void najkrajsa(VVI& d, int n){
     return;
 }
 
-void skrajsaj(VVI& d, int n, int x, int y, int z, const vector<int>& do_x, const vector<int>& do_y){
+int skrajsaj(VVI& d, int n, int x, int y, int z, const vector<int>& do_x, const vector<int>& do_y){
+    int premer = 0;
+
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
-                d[i][j] = min(d[i][j], min(do_x[i] + z + do_y[j], do_y[i] + z + do_x[j]));
+        for (int j = i + 1; j < n; j++) {
+
+            int nova = min(d[i][j],
+                min(do_x[i] + z + do_y[j],
+                    do_y[i] + z + do_x[j]));
+
+            d[i][j] = nova;
+            d[j][i] = nova;
+
+            premer = max(premer, nova);
         }
     }
 
-    return;
+    return premer;
 }
 
 int premer (VVI& d, int n) {
@@ -75,8 +96,7 @@ int main () {
             do_y[i] = razdalje[i][y];
         }
         
-        skrajsaj(razdalje, n, x, y, z, do_x, do_y);
-        resitev = premer(razdalje, n);
+        resitev = skrajsaj(razdalje, n, x, y, z, do_x, do_y);
         cout << resitev << '\n';
     }
 
